@@ -15,6 +15,7 @@ from ..const import CIRCUITS, CONF_PROTOCOL, DOMAIN, POINTTAPI, SIGNAL_BOSCH, UU
 from ..pointtapi_entities import (
     BoschPoinTTAPISensorEntity,
     _device_by_identifier,
+    _is_heat_pump,
     _pointtapi_sensor_descriptions,
     _solar_data_available,
 )
@@ -94,7 +95,7 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
 
             # Backfill gas history once after first coordinator update
             backfill_key = f"{DOMAIN}_gas_backfill_{config_entry.entry_id}"
-            if backfill_key not in hass.data:
+            if backfill_key not in hass.data and not _is_heat_pump(coordinator.data or {}):
                 hass.data[backfill_key] = True
                 import logging
                 _LOGGER = logging.getLogger(__name__)

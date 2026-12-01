@@ -896,7 +896,13 @@ class BoschGatewayEntry:
             return gateway
         
         try:
-            self.gateway = await self.hass.async_add_executor_job(_create_gateway)
+            # slixmpp must be created on HA's event loop: built in the executor
+            # (Python 3.14) it binds to another loop and never connects
+            # ("Can't connect to XMPP server"). HTTP keeps the executor path.
+            if self._protocol == XMPP:
+                self.gateway = _create_gateway()
+            else:
+                self.gateway = await self.hass.async_add_executor_job(_create_gateway)
             _LOGGER.debug("Gateway instance created successfully")
         except Exception as err:
             _LOGGER.error(
