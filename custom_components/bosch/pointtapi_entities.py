@@ -2028,6 +2028,15 @@ class BoschPoinTTAPIWaterHeaterEntity(
         data = self.coordinator.data or {}
         self._current_temp = _dhw_actual_temperature(data)
         self._target_temp = _val(data, "/dhwCircuits/dhw1/temperatureLevels/high")
+        if self._target_temp is None:
+            # Heat pumps flag the tank setpoint available:"false" (the heat
+            # pump controller owns it) but still serve the real value, not a
+            # 0 placeholder: show it read-only rather than nothing.
+            raw = (
+                (data.get("/dhwCircuits/dhw1/temperatureLevels/high") or {}).get("value")
+            )
+            if isinstance(raw, (int, float)) and raw > 0:
+                self._target_temp = raw
         raw_op = _val(data, "/dhwCircuits/dhw1/operationMode")
         _LOGGER.debug("Water heater operationMode raw response: %s", data.get("/dhwCircuits/dhw1/operationMode"))
         self._operation_mode = _API_TO_OP.get(raw_op, raw_op) if raw_op else None
