@@ -290,6 +290,33 @@
           "done": "Effectuée",
           "running": "En cours"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Électricité PAC chauffage aujourd'hui"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Électricité PAC eau chaude aujourd'hui"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Électricité PAC refroidissement aujourd'hui"
+      },
+      "hp_electric_total_today": {
+        "name": "Électricité PAC totale aujourd'hui"
+      },
+      "hp_heat_heating_today": {
+        "name": "Chaleur produite chauffage aujourd'hui"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Chaleur produite eau chaude aujourd'hui"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Chaleur extraite refroidissement aujourd'hui"
+      },
+      "hp_backup_heater_today": {
+        "name": "Énergie appoint électrique aujourd'hui"
+      },
+      "hp_cop_today": {
+        "name": "COP aujourd'hui"
       }
     },
     "number": {

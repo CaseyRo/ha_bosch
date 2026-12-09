@@ -290,6 +290,33 @@
           "done": "Eseguito",
           "running": "In corso"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Elettricità riscaldamento oggi"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Elettricità acqua calda oggi"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Elettricità raffrescamento oggi"
+      },
+      "hp_electric_total_today": {
+        "name": "Elettricità totale oggi"
+      },
+      "hp_heat_heating_today": {
+        "name": "Calore prodotto riscaldamento oggi"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Calore prodotto acqua calda oggi"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Freddo prodotto raffrescamento oggi"
+      },
+      "hp_backup_heater_today": {
+        "name": "Resistenza integrativa oggi"
+      },
+      "hp_cop_today": {
+        "name": "COP oggi"
       }
     },
     "number": {

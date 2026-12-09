@@ -290,6 +290,33 @@
           "done": "Done",
           "running": "In progress"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Heat pump electricity heating today"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Heat pump electricity hot water today"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Heat pump electricity cooling today"
+      },
+      "hp_electric_total_today": {
+        "name": "Heat pump electricity total today"
+      },
+      "hp_heat_heating_today": {
+        "name": "Heat produced heating today"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Heat produced hot water today"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Heat removed cooling today"
+      },
+      "hp_backup_heater_today": {
+        "name": "Backup heater energy today"
+      },
+      "hp_cop_today": {
+        "name": "COP today"
       }
     },
     "number": {

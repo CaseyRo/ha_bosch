@@ -290,6 +290,33 @@
           "done": "Wykonano",
           "running": "W trakcie"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Pompa ciepła prąd ogrzewanie dziś"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Pompa ciepła prąd c.w.u. dziś"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Pompa ciepła prąd chłodzenie dziś"
+      },
+      "hp_electric_total_today": {
+        "name": "Pompa ciepła prąd łącznie dziś"
+      },
+      "hp_heat_heating_today": {
+        "name": "Wytworzone ciepło ogrzewanie dziś"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Wytworzone ciepło c.w.u. dziś"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Odebrane ciepło chłodzenie dziś"
+      },
+      "hp_backup_heater_today": {
+        "name": "Energia grzałki dodatkowej dziś"
+      },
+      "hp_cop_today": {
+        "name": "COP dziś"
       }
     },
     "number": {

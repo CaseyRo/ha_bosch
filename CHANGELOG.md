@@ -4,6 +4,25 @@ All notable changes to this Bosch Home Assistant custom component will be docume
 
 ## [Unreleased]
 
+### Added
+- **Heat pump energy sensors (POINTTAPI).** When `/energy/historyHourly`
+  carries electric fields (`eCh`/`eHw`/`eCo`) instead of gas, the integration
+  treats the appliance as a heat pump and adds daily sensors for electricity
+  used and heat produced per mode (heating, hot water, cooling), backup
+  heater energy (`aCh` + `aHw`) and today's COP. Boiler-only sensors that a
+  heat pump serves as 0 (gas history, return temperature, starts, pressure,
+  appliance status, supply/power setpoints, eco) are hidden, and the gas
+  statistics backfill is skipped.
+
+### Fixed
+- **XMPP (EasyControl) connects again on Python 3.14.** The gateway is
+  created on Home Assistant's event loop instead of the executor; built in
+  the executor it bound to the wrong loop and never connected.
+- **Water heater shows the tank setpoint on heat pumps.** The CT200 flags
+  `/dhwCircuits/dhw1/temperatureLevels/high` as not available when the heat
+  pump controller owns it, but still serves the real value; it is now shown
+  read-only instead of nothing.
+
 ## [1.8.0-beta.2] — 2026-11-05
 
 Brings the Home Assistant 2026.11 fix from 1.7.1 to the beta channel.

@@ -1435,6 +1435,109 @@ def _start_of_today() -> Any:
     return dt_util.start_of_local_day()
 
 
+# ── Heat pump energy ───────────────────────────────────────────────────────
+# Heat pumps report the same /energy/historyHourly records as boilers, but
+# with electric fields instead of gas: eCh/eHw/eCo = electricity used for
+# heating / hot water / cooling, pChH/pHwH/pCo = heat produced, aCh/aHw =
+# backup (electric) heater. Values are whole kWh per hour bucket.
+
+HP_ELECTRIC_FIELDS = ("eCh", "eHw", "eCo")
+HP_HEAT_FIELDS = ("pChH", "pHwH", "pCo")
+
+
+def _hourly_entries(data: dict[str, Any]) -> list[dict[str, Any]]:
+    history = data.get("/energy/historyHourly") or {}
+    val = history.get("value") if isinstance(history, dict) else None
+    if not isinstance(val, list) or not val:
+        return []
+    if isinstance(val[0], dict) and "entries" in val[0]:
+        return [e for e in (val[0].get("entries") or []) if isinstance(e, dict)]
+    return [e for e in val if isinstance(e, dict)]
+
+
+def _is_heat_pump(data: dict[str, Any] | None) -> bool:
+    """True when the energy records carry heat-pump (electric) fields, not gas."""
+    entries = _hourly_entries(data or {})
+    return bool(entries) and any("eCh" in e for e in entries) and not any(
+        "gCh" in e for e in entries
+    )
+
+
+def _hp_sum_today(*fields: str) -> Callable[[dict[str, Any]], float | None]:
+    def _fn(data: dict[str, Any]) -> float | None:
+        entries = _today_hourly_entries(data)
+        if not entries:
+            return None
+        return round(sum(float(e.get(f) or 0.0) for e in entries for f in fields), 2)
+
+    return _fn
+
+
+def _hp_cop_today(data: dict[str, Any]) -> float | None:
+    """Heat produced / electricity used today (all modes)."""
+    entries = _today_hourly_entries(data)
+    used = sum(float(e.get(f) or 0.0) for e in entries for f in HP_ELECTRIC_FIELDS)
+    made = sum(float(e.get(f) or 0.0) for e in entries for f in HP_HEAT_FIELDS)
+    if used <= 0:
+        return None
+    return round(made / used, 2)
+
+
+# Sensors that only make sense on a gas boiler: on a heat pump the CT200
+# serves 0 / boiler-semantics values for them.
+HP_SKIP_SENSOR_KEYS = frozenset(
+    {
+        "/energy/history_ch",
+        "/energy/history_hw",
+        "/energy/history_total",
+        "/energy/historyHourly_ch",
+        "/energy/historyHourly_hw",
+        "/energy/historyHourly_total",
+        "/heatSources/returnTemperature",
+        "/heatSources/numberOfStarts",
+        "/system/appliance/systemPressure",
+        "/system/appliance/status",
+        "/heatingCircuits/hc1/supplyTemperatureSetpoint",
+        "/heatingCircuits/hc1/powerSetpoint",
+        "/gateway/ui/eco",
+    }
+)
+
+
+def _hp_energy_description(
+    key: str, translation_key: str, fields: tuple[str, ...]
+) -> BoschPoinTTAPISensorEntityDescription:
+    return BoschPoinTTAPISensorEntityDescription(
+        key=key,
+        translation_key=translation_key,
+        native_unit_of_measurement=UnitOfEnergy.KILO_WATT_HOUR,
+        device_class=SensorDeviceClass.ENERGY,
+        state_class=SensorStateClass.TOTAL,
+        value_fn=_hp_sum_today(*fields),
+        last_reset_fn=_start_of_today,
+    )
+
+
+def _pointtapi_heat_pump_sensor_descriptions() -> list[BoschPoinTTAPISensorEntityDescription]:
+    return [
+        _hp_energy_description("/energy/hp_electric_heating", "hp_electric_heating_today", ("eCh",)),
+        _hp_energy_description("/energy/hp_electric_hot_water", "hp_electric_hot_water_today", ("eHw",)),
+        _hp_energy_description("/energy/hp_electric_cooling", "hp_electric_cooling_today", ("eCo",)),
+        _hp_energy_description("/energy/hp_electric_total", "hp_electric_total_today", HP_ELECTRIC_FIELDS),
+        _hp_energy_description("/energy/hp_heat_heating", "hp_heat_heating_today", ("pChH",)),
+        _hp_energy_description("/energy/hp_heat_hot_water", "hp_heat_hot_water_today", ("pHwH",)),
+        _hp_energy_description("/energy/hp_heat_cooling", "hp_heat_cooling_today", ("pCo",)),
+        _hp_energy_description("/energy/hp_backup_heater", "hp_backup_heater_today", ("aCh", "aHw")),
+        BoschPoinTTAPISensorEntityDescription(
+            key="/energy/hp_cop",
+            translation_key="hp_cop_today",
+            state_class=SensorStateClass.MEASUREMENT,
+            icon="mdi:heat-pump-outline",
+            value_fn=_hp_cop_today,
+        ),
+    ]
+
+
 # ── Hourly gas usage helper functions ────────────────────────────────────────
 
 
@@ -1925,6 +2028,15 @@ class BoschPoinTTAPIWaterHeaterEntity(
         data = self.coordinator.data or {}
         self._current_temp = _dhw_actual_temperature(data)
         self._target_temp = _val(data, "/dhwCircuits/dhw1/temperatureLevels/high")
+        if self._target_temp is None:
+            # Heat pumps flag the tank setpoint available:"false" (the heat
+            # pump controller owns it) but still serve the real value, not a
+            # 0 placeholder: show it read-only rather than nothing.
+            raw = (
+                (data.get("/dhwCircuits/dhw1/temperatureLevels/high") or {}).get("value")
+            )
+            if isinstance(raw, (int, float)) and raw > 0:
+                self._target_temp = raw
         raw_op = _val(data, "/dhwCircuits/dhw1/operationMode")
         _LOGGER.debug("Water heater operationMode raw response: %s", data.get("/dhwCircuits/dhw1/operationMode"))
         self._operation_mode = _API_TO_OP.get(raw_op, raw_op) if raw_op else None
@@ -2670,6 +2782,10 @@ def _pointtapi_sensor_descriptions(
     descriptions.extend(_pointtapi_electricity_average_sensor_descriptions(data))
     descriptions.extend(_pointtapi_thermostat_valve_sensor_descriptions(data))
     descriptions.extend(_pointtapi_room_thermostat_sensor_descriptions(data))
+
+    if _is_heat_pump(data):
+        descriptions = [d for d in descriptions if d.key not in HP_SKIP_SENSOR_KEYS]
+        descriptions.extend(_pointtapi_heat_pump_sensor_descriptions())
 
     seen_keys: set[str] = set()
     deduped: list[BoschPoinTTAPISensorEntityDescription] = []

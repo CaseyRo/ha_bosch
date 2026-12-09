@@ -270,7 +270,9 @@ async def test_gateway_init_xmpp_creates_gateway_and_forwards_platforms():
     ):
         assert await gateway_entry.async_init() is True
 
-    gateway_entry.hass.async_add_executor_job.assert_awaited_once()
+    # XMPP gateways are built on the event loop: slixmpp binds to the running
+    # loop, and on Python 3.14 a gateway built in the executor never connects.
+    gateway_entry.hass.async_add_executor_job.assert_not_awaited()
     gateway_entry.hass.config_entries.async_forward_entry_setups.assert_awaited_once()
 
 

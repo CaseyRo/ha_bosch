@@ -290,6 +290,33 @@
           "done": "Completada",
           "running": "En curso"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Electricidad bomba de calor calefacción hoy"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Electricidad bomba de calor ACS hoy"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Electricidad bomba de calor refrigeración hoy"
+      },
+      "hp_electric_total_today": {
+        "name": "Electricidad bomba de calor total hoy"
+      },
+      "hp_heat_heating_today": {
+        "name": "Calor producido calefacción hoy"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Calor producido ACS hoy"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Calor extraído refrigeración hoy"
+      },
+      "hp_backup_heater_today": {
+        "name": "Energía resistencia de apoyo hoy"
+      },
+      "hp_cop_today": {
+        "name": "COP hoy"
       }
     },
     "number": {

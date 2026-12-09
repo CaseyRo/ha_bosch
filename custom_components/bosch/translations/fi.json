@@ -290,6 +290,33 @@
           "done": "Valmis",
           "running": "Kesken"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Lämpöpumpun sähkö lämmitys tänään"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Lämpöpumpun sähkö käyttövesi tänään"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Lämpöpumpun sähkö jäähdytys tänään"
+      },
+      "hp_electric_total_today": {
+        "name": "Lämpöpumpun sähkö yhteensä tänään"
+      },
+      "hp_heat_heating_today": {
+        "name": "Tuotettu lämpö lämmitys tänään"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Tuotettu lämpö käyttövesi tänään"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Poistettu lämpö jäähdytys tänään"
+      },
+      "hp_backup_heater_today": {
+        "name": "Lisävastuksen energia tänään"
+      },
+      "hp_cop_today": {
+        "name": "COP tänään"
       }
     },
     "number": {
