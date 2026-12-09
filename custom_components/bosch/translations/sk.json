@@ -290,6 +290,33 @@
           "done": "Vykonané",
           "running": "Prebieha"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Tepelné čerpadlo elektrina vykurovanie dnes"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Tepelné čerpadlo elektrina teplá voda dnes"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Tepelné čerpadlo elektrina chladenie dnes"
+      },
+      "hp_electric_total_today": {
+        "name": "Tepelné čerpadlo elektrina spolu dnes"
+      },
+      "hp_heat_heating_today": {
+        "name": "Vyrobené teplo vykurovanie dnes"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Vyrobené teplo teplá voda dnes"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Odobraté teplo chladenie dnes"
+      },
+      "hp_backup_heater_today": {
+        "name": "Energia záložného ohrievača dnes"
+      },
+      "hp_cop_today": {
+        "name": "COP dnes"
       }
     },
     "number": {

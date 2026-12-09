@@ -290,6 +290,33 @@
           "done": "Abgeschlossen",
           "running": "Läuft"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Wärmepumpe Strom Heizung heute"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Wärmepumpe Strom Warmwasser heute"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Wärmepumpe Strom Kühlung heute"
+      },
+      "hp_electric_total_today": {
+        "name": "Wärmepumpe Strom gesamt heute"
+      },
+      "hp_heat_heating_today": {
+        "name": "Erzeugte Wärme Heizung heute"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Erzeugte Wärme Warmwasser heute"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Entzogene Wärme Kühlung heute"
+      },
+      "hp_backup_heater_today": {
+        "name": "Zusatzheizung Energie heute"
+      },
+      "hp_cop_today": {
+        "name": "COP heute"
       }
     },
     "number": {

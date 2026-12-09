@@ -1435,7 +1435,7 @@ def _start_of_today() -> Any:
     return dt_util.start_of_local_day()
 
 
-# ── Heat pump energy (Polo fork) ─────────────────────────────────────────────
+# ── Heat pump energy ───────────────────────────────────────────────────────
 # Heat pumps report the same /energy/historyHourly records as boilers, but
 # with electric fields instead of gas: eCh/eHw/eCo = electricity used for
 # heating / hot water / cooling, pChH/pHwH/pCo = heat produced, aCh/aHw =

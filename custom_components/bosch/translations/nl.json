@@ -290,6 +290,33 @@
           "done": "Uitgevoerd",
           "running": "Bezig"
         }
+      },
+      "hp_electric_heating_today": {
+        "name": "Warmtepomp stroom verwarming vandaag"
+      },
+      "hp_electric_hot_water_today": {
+        "name": "Warmtepomp stroom warm water vandaag"
+      },
+      "hp_electric_cooling_today": {
+        "name": "Warmtepomp stroom koeling vandaag"
+      },
+      "hp_electric_total_today": {
+        "name": "Warmtepomp stroom totaal vandaag"
+      },
+      "hp_heat_heating_today": {
+        "name": "Geproduceerde warmte verwarming vandaag"
+      },
+      "hp_heat_hot_water_today": {
+        "name": "Geproduceerde warmte warm water vandaag"
+      },
+      "hp_heat_cooling_today": {
+        "name": "Onttrokken warmte koeling vandaag"
+      },
+      "hp_backup_heater_today": {
+        "name": "Energie bijverwarming vandaag"
+      },
+      "hp_cop_today": {
+        "name": "COP vandaag"
       }
     },
     "number": {
