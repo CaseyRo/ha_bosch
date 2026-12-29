@@ -122,6 +122,7 @@ class TestBuildStatistics:
         assert stats[1]["state"] == 12.5 and stats[1]["sum"] == 22.5
         assert stats[0]["start"].tzinfo is not None
         assert meta["statistic_id"] == "sensor.pointtapi_gas_heating_today"
+        assert meta["unit_class"] == "energy"
         assert meta["unit_of_measurement"] == "kWh"
         assert meta["has_sum"] is True and meta["has_mean"] is False
         assert meta["source"] == "recorder"
@@ -188,6 +189,9 @@ class TestBackfill:
 
         calls = _calls_by_id(imp)
         assert imp.call_count == 3
+        for call in imp.call_args_list:
+            assert call.args[1]["unit_class"] == "energy"
+            assert call.args[1]["unit_of_measurement"] == "kWh"
         assert calls["sensor.pointtapi_gas_heating_today"][-1]["sum"] == 22.0
         assert calls["sensor.pointtapi_gas_hot_water_today"][-1]["sum"] == 11.0
         assert calls["sensor.pointtapi_gas_total_today"][-1]["sum"] == 33.0
