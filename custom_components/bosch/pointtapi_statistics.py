@@ -78,6 +78,7 @@ def _build_statistics(
         "name": name,
         "source": "recorder",
         "statistic_id": statistic_id,
+        "unit_class": "energy",
         "unit_of_measurement": "kWh",
     }
     if StatisticMeanType:
@@ -170,6 +171,7 @@ async def async_backfill_gas_history(
         "name": "Gas total today",
         "source": "recorder",
         "statistic_id": total_id,
+        "unit_class": "energy",
         "unit_of_measurement": "kWh",
     }
     if StatisticMeanType:
